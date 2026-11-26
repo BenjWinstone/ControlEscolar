@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="projMenuGeneral.Escolar.SearchForm"
+        Title="SearchForm">
+    <Panel>
+    <!-- Estandar: primer TextBox/ComboBox en Top=90, primer label en Top=95, 30 de separacion entre filas.
+         Labels en Left=195 (Width 160), controles en Left=365 (Width 241): centrado para ventana de 800 -->
+    <Canvas>
+      <TextBlock x:Name="labelMatricula" Text="Dato a Buscar" Canvas.Left="50" Canvas.Top="95" Width="160" />
+      <TextBox x:Name="txtFindWhat" Canvas.Left="135" Canvas.Top="90" Width="500" />
+      <TextBlock x:Name="labelNombre" Text="Buscar en:" Canvas.Left="50" Canvas.Top="125" Width="160" />
+      <ComboBox x:Name="cmbLookIn" Canvas.Left="135" Canvas.Top="120" Width="241" />
+      <TextBlock x:Name="labelFiltro" Text="Filtro" Canvas.Left="385" Canvas.Top="125" Width="160" />
+      <ComboBox x:Name="cmbMatch" Canvas.Left="420" Canvas.Top="120" Width="215" />
+      <!--TableView x:Name="dg"  /-->
+      <Button x:Name="btnOK"/>
+      <Button x:Name="btnClearSearch"/>
+      <Button x:Name="btnSearch"/>
+      <Button x:Name="btnCancel"/>
+    </Canvas>
+
+    <!-- Menu y barra de iconos (van encima, arriba) -->
+    <StackPanel VerticalAlignment="Top">
+      <Menu x:Name="msAlumnos">
+        <MenuItem x:Name="msOpciones" Header="Opciones">
+          <MenuItem x:Name="msRegistrar" Header="Registrar" />
+          <MenuItem x:Name="msBuscar" Header="Buscar" />
+          <MenuItem x:Name="msEliminar" Header="Eliminar"/>
+        </MenuItem>
+        <MenuItem x:Name="msSalir" Header="Salir" />
+      </Menu>
+      <StackPanel x:Name="tsAlumnos" Classes="toolstrip" Orientation="Horizontal" Height="50" Spacing="2">
+        <Button x:Name="tsRegistrar" Background="Transparent" Padding="8,7" ToolTip.Tip="Registrar">
+          <Image Source="avares://projMenuGeneral/Iconos/save.png" Width="32" Height="32" />
+        </Button>
+        <Button x:Name="tsBuscar" Background="Transparent" Padding="8,7" ToolTip.Tip="Buscar">
+          <Image Source="avares://projMenuGeneral/Iconos/search.png" Width="32" Height="32" />
+        </Button>
+        <Button x:Name="tsEliminar" Background="Transparent" Padding="8,7" ToolTip.Tip="Eliminar">
+          <Image Source="avares://projMenuGeneral/Iconos/trash.png" Width="32" Height="32" />
+        </Button>
+      </StackPanel>
+    </StackPanel>
+  </Panel>
+</Window>
