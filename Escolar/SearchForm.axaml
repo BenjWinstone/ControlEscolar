@@ -15,7 +15,29 @@
       <ComboBox x:Name="cmbLookIn" Canvas.Left="135" Canvas.Top="120" Width="241" />
       <TextBlock x:Name="labelFiltro" Text="Filtro" Canvas.Left="385" Canvas.Top="125" Width="160" />
       <ComboBox x:Name="cmbMatch" Canvas.Left="420" Canvas.Top="120" Width="215" />
-      <!--TableView x:Name="dg"  /-->
+      <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="10">
+        <TableView x:Name="dg" 
+                   AutoGenerateColumns="False" 
+                   SelectionMode="Single" 
+                   CanUserAddRows="False"
+                   IsReadOnly="True"> <!-- Importante si solo lees datos -->
+                
+          <!-- Definición de Columnas -->
+          <TableView.Columns>
+            <!-- Columna 1: Matrícula -->
+            <DataGridTextColumn Header="Matrícula" Binding="{Binding Matrícula}" Width="120"/>
+                    
+            <!-- Columna 2: Nombre -->
+            <DataGridTextColumn Header="Nombre Completo" Binding="{Binding Nombre}" Width="350"/>
+                    
+            <!-- Columna 3: Edad -->
+            <DataGridTextColumn Header="Edad" Binding="{Binding Edad}" Width="70"/>
+                    
+            <!-- Columna 4: Estado (Ejemplo visual) -->
+            <DataGridCheckBoxColumn Header="Activo" Binding="{Binding Activo, Mode=TwoWay}"/>
+          </TableView.Columns>
+        </TableView>
+      </Border>
       <Button x:Name="btnOK"/>
       <Button x:Name="btnClearSearch"/>
       <Button x:Name="btnSearch"/>
