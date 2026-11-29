@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="projMenuGeneral.Escolar.frmAsignaciones"
         Title="Asignacion de Materias"
-        Width="800" Height="450"
+        Width="800" Height="540"
         WindowStartupLocation="CenterScreen">
   <Panel>
     <!-- Estandar: primer TextBox/ComboBox en Top=90, primer label en Top=95, 30 de separacion entre filas.
@@ -21,9 +21,19 @@
       <TextBlock x:Name="labelFechaInicio" Text="Fecha de Inicio" Canvas.Left="195" Canvas.Top="245" Width="160" />
       <CalendarDatePicker x:Name="dateInicio" Canvas.Left="365" Canvas.Top="240" Width="241" Height="24" MinHeight="24" Padding="4,2" VerticalContentAlignment="Center" />
       <TextBlock x:Name="labelFechaFin" Text="Fecha de Fin" Canvas.Left="195" Canvas.Top="275" Width="160" />
-      <CalendarDatePicker x:Name="dateFin" Canvas.Left="365" Canvas.Top="270" Width="241" Height="24" MinHeight="24" Padding="4,2" VerticalContentAlignment="Center" />
+      <!-- CAMBIO: la fecha de fin es opcional. Solo se puede editar si chkFechaFin esta marcada -->
+      <CalendarDatePicker x:Name="dateFin" Canvas.Left="365" Canvas.Top="270" Width="241" Height="24" MinHeight="24" Padding="4,2" VerticalContentAlignment="Center"
+                          IsEnabled="{Binding #chkFechaFin.IsChecked}" />
+      <CheckBox x:Name="chkFechaFin" Content="Tiene fecha de fin" Canvas.Left="615" Canvas.Top="266" />
       <TextBlock x:Name="labelEstado" Text="Estado" Canvas.Left="195" Canvas.Top="305" Width="160" />
       <ComboBox x:Name="comboEstado" Canvas.Left="365" Canvas.Top="300" Width="241" />
+
+      <!-- NUEVO: lista de asignaciones. Las columnas se crean en codigo (CrearColumnasLista) -->
+      <DataGrid x:Name="dgAsignaciones" Canvas.Left="30" Canvas.Top="345" Width="740" Height="160"
+                Background="White"
+                AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                BorderBrush="LightGray" BorderThickness="1"
+                SelectionChanged="dgAsignaciones_SelectionChanged" />
     </Canvas>
 
     <!-- Menu y barra de iconos (van encima, arriba) -->
@@ -33,6 +43,7 @@
           <MenuItem x:Name="msRegistrar" Header="Registrar" Click="msRegistrar_Click" />
           <MenuItem x:Name="msBuscar" Header="Buscar" Click="msBuscar_Click" />
           <MenuItem x:Name="msEliminar" Header="Eliminar" Click="msEliminar_Click" />
+          <MenuItem x:Name="msCambiarEstado" Header="Cambiar estado" Click="msCambiarEstado_Click" />
         </MenuItem>
         <MenuItem x:Name="msSalir" Header="Salir" Click="msSalir_Click" />
       </Menu>
@@ -46,6 +57,8 @@
         <Button x:Name="tsEliminar" Click="tsEliminar_Click" Background="Transparent" Padding="8,7" ToolTip.Tip="Eliminar">
           <Image Source="avares://projMenuGeneral/Iconos/trash.png" Width="32" Height="32" />
         </Button>
+        <!-- NUEVO: no hay icono para este, asi que va con texto (Foreground blanco por el fondo oscuro de la barra) -->
+        <Button x:Name="tsCambiarEstado" Content="Cambiar estado" Click="tsCambiarEstado_Click" Background="Transparent" Foreground="White" Padding="8,0" VerticalContentAlignment="Center" ToolTip.Tip="Cambiar estado (Vigente / Terminada)" />
       </StackPanel>
     </StackPanel>
   </Panel>

@@ -4,7 +4,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="projMenuGeneral.Escolar.SearchForm"
-        Title="SearchForm">
+        Title="SearchForm"
+        Width="700" Height="450"
+        WindowStartupLocation="CenterOwner"
+        Opened="SearchForm_Load">
     <Panel>
     <!-- Estandar: primer TextBox/ComboBox en Top=90, primer label en Top=95, 30 de separacion entre filas.
          Labels en Left=195 (Width 160), controles en Left=365 (Width 241): centrado para ventana de 800 -->
@@ -14,57 +17,24 @@
       <TextBlock x:Name="labelNombre" Text="Buscar en:" Canvas.Left="50" Canvas.Top="125" Width="160" />
       <ComboBox x:Name="cmbLookIn" Canvas.Left="135" Canvas.Top="120" Width="241" />
       <TextBlock x:Name="labelFiltro" Text="Filtro" Canvas.Left="385" Canvas.Top="125" Width="160" />
-      <ComboBox x:Name="cmbMatch" Canvas.Left="420" Canvas.Top="120" Width="215" />
-      <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="10">
-        <TableView x:Name="dg" 
-                   AutoGenerateColumns="False" 
-                   SelectionMode="Single" 
-                   CanUserAddRows="False"
-                   IsReadOnly="True"> <!-- Importante si solo lees datos -->
-                
-          <!-- Definición de Columnas -->
-          <TableView.Columns>
-            <!-- Columna 1: Matrícula -->
-            <DataGridTextColumn Header="Matrícula" Binding="{Binding Matrícula}" Width="120"/>
-                    
-            <!-- Columna 2: Nombre -->
-            <DataGridTextColumn Header="Nombre Completo" Binding="{Binding Nombre}" Width="350"/>
-                    
-            <!-- Columna 3: Edad -->
-            <DataGridTextColumn Header="Edad" Binding="{Binding Edad}" Width="70"/>
-                    
-            <!-- Columna 4: Estado (Ejemplo visual) -->
-            <DataGridCheckBoxColumn Header="Activo" Binding="{Binding Activo, Mode=TwoWay}"/>
-          </TableView.Columns>
-        </TableView>
-      </Border>
-      <Button x:Name="btnOK"/>
-      <Button x:Name="btnClearSearch"/>
-      <Button x:Name="btnSearch"/>
-      <Button x:Name="btnCancel"/>
+      <ComboBox x:Name="cmbMatch" Canvas.Left="420" Canvas.Top="120" Width="215">
+        <ComboBoxItem Content="Cualquier parte del campo" />
+        <ComboBoxItem Content="Campo completo" />
+        <ComboBoxItem Content="Al inicio del campo" />
+      </ComboBox>
+      <DataGrid x:Name="dg" Canvas.Left="10" Canvas.Top="160" Width="620" Height="200"
+                 AutoGenerateColumns="False" 
+                 SelectionMode="Single" 
+                 IsReadOnly="True"
+                 BorderBrush="LightGray"
+                 BorderThickness="1"/>
+      <Button x:Name="btnSearch" Content="Buscar" Canvas.Left="125" Canvas.Top="370" Width="90" Height="23" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="btnSearch_Click" />
+      <Button x:Name="btnClearSearch" Content="Limpiar" Canvas.Left="225" Canvas.Top="370" Width="90" Height="23" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="btnClearSearch_Click" />
+      <Button x:Name="btnOK" Content="Aceptar" Canvas.Left="325" Canvas.Top="370" Width="90" Height="23" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="btnOK_Click" />
+      <Button x:Name="btnCancel" Content="Cancelar" Canvas.Left="425" Canvas.Top="370" Width="90" Height="23" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="btnCancel_Click" />
     </Canvas>
 
     <!-- Menu y barra de iconos (van encima, arriba) -->
-    <StackPanel VerticalAlignment="Top">
-      <Menu x:Name="msAlumnos">
-        <MenuItem x:Name="msOpciones" Header="Opciones">
-          <MenuItem x:Name="msRegistrar" Header="Registrar" />
-          <MenuItem x:Name="msBuscar" Header="Buscar" />
-          <MenuItem x:Name="msEliminar" Header="Eliminar"/>
-        </MenuItem>
-        <MenuItem x:Name="msSalir" Header="Salir" />
-      </Menu>
-      <StackPanel x:Name="tsAlumnos" Classes="toolstrip" Orientation="Horizontal" Height="50" Spacing="2">
-        <Button x:Name="tsRegistrar" Background="Transparent" Padding="8,7" ToolTip.Tip="Registrar">
-          <Image Source="avares://projMenuGeneral/Iconos/save.png" Width="32" Height="32" />
-        </Button>
-        <Button x:Name="tsBuscar" Background="Transparent" Padding="8,7" ToolTip.Tip="Buscar">
-          <Image Source="avares://projMenuGeneral/Iconos/search.png" Width="32" Height="32" />
-        </Button>
-        <Button x:Name="tsEliminar" Background="Transparent" Padding="8,7" ToolTip.Tip="Eliminar">
-          <Image Source="avares://projMenuGeneral/Iconos/trash.png" Width="32" Height="32" />
-        </Button>
-      </StackPanel>
-    </StackPanel>
+    
   </Panel>
 </Window>

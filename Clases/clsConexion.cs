@@ -51,27 +51,5 @@ namespace projMenuGeneral.Clases
             _conn.Close();
             return datos;
         }
-        
-        internal bool Execute(string SQL, int ColumnNumberToRetrive)
-        {
-            DataSet ds = new DataSet();
-            SqlDataAdapter da = new SqlDataAdapter(SQL, Clases.clsGlobal.conexion);
-            da.Fill(ds, "Tabla");
-        
-            Escolar.SearchForm frmSearchForm = new Escolar.SearchForm();
-            frmSearchForm.mColNumber = ColumnNumberToRetrive;
-            frmSearchForm.mDS = ds;
-            ds = null;
-            frmSearchForm.ShowDialog();
-            if (frmSearchForm.DialogResult == DialogResult.OK)
-            {
-                mFieldValue = frmSearchForm.ReturnValue;
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-        }
     }
 }
