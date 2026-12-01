@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="projMenuGeneral.Escolar.SearchForm"
+        Title="SearchForm"
+        Width="700" Height="450"
+        WindowStartupLocation="CenterOwner"
+        Opened="SearchForm_Load">
+    <Panel>
+    <!-- Estandar: primer TextBox/ComboBox en Top=90, primer label en Top=95, 30 de separacion entre filas.
+         Labels en Left=195 (Width 160), controles en Left=365 (Width 241): centrado para ventana de 800 -->
+    <Canvas>
+      <TextBlock x:Name="labelMatricula" Text="Dato a Buscar" Canvas.Left="50" Canvas.Top="95" Width="160" />
+      <TextBox x:Name="txtFindWhat" Canvas.Left="135" Canvas.Top="90" Width="500" />
+      <TextBlock x:Name="labelNombre" Text="Buscar en:" Canvas.Left="50" Canvas.Top="125" Width="160" />
+      <ComboBox x:Name="cmbLookIn" Canvas.Left="135" Canvas.Top="120" Width="241" />
+      <TextBlock x:Name="labelFiltro" Text="Filtro" Canvas.Left="385" Canvas.Top="125" Width="160" />
+      <ComboBox x:Name="cmbMatch" Canvas.Left="420" Canvas.Top="120" Width="215">
+        <ComboBoxItem Content="Cualquier parte del campo" />
+        <ComboBoxItem Content="Campo completo" />
+        <ComboBoxItem Content="Al inicio del campo" />
+      </ComboBox>
+      <DataGrid x:Name="dg" Canvas.Left="10" Canvas.Top="160" Width="620" Height="200"
+                 AutoGenerateColumns="False" 
+                 SelectionMode="Single" 
+                 IsReadOnly="True"
+                 BorderBrush="LightGray"
+                 BorderThickness="1"/>
+      <Button x:Name="btnSearch" Content="Buscar" Canvas.Left="125" Canvas.Top="370" Width="90" Height="23" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="btnSearch_Click" />
+      <Button x:Name="btnClearSearch" Content="Limpiar" Canvas.Left="225" Canvas.Top="370" Width="90" Height="23" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="btnClearSearch_Click" />
+      <Button x:Name="btnOK" Content="Aceptar" Canvas.Left="325" Canvas.Top="370" Width="90" Height="23" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="btnOK_Click" />
+      <Button x:Name="btnCancel" Content="Cancelar" Canvas.Left="425" Canvas.Top="370" Width="90" Height="23" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="btnCancel_Click" />
+    </Canvas>
+
+    <!-- Menu y barra de iconos (van encima, arriba) -->
+    
+  </Panel>
+</Window>

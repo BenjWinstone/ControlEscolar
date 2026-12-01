@@ -66,6 +66,18 @@ namespace projMenuGeneral
             unidades.Show();
         }
 
+        private void msAsignaciones_Click(object sender, RoutedEventArgs e)
+        {
+            frmAsignaciones asignaciones = new frmAsignaciones();
+            asignaciones.Show();
+        }
+
+        private void msSearchForm_Click(object sender, RoutedEventArgs e)
+        {
+            SearchForm busqueda = new SearchForm();
+            busqueda.Show();
+        }
+
         // ---------- Solo admin ----------
         private void msEstados_Click(object sender, RoutedEventArgs e)
         {

@@ -4,7 +4,7 @@
              RequestedThemeVariant="Light">
   <Application.Styles>
     <FluentTheme />
-
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
     <!-- Ajustes para que los controles tengan un tamano parecido al de WinForms
          (letra de 9pt = 12px, cajas de texto bajitas) y las posiciones de tu diseno encajen -->
     <Style Selector="Window">
